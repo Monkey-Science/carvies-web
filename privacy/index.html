@@ -38,7 +38,7 @@
         <p>
           How <strong>Carvies: Slice &amp; Share Puzzle</strong> handles game data, analytics, crash diagnostics, and advertising.
         </p>
-        <p class="updated">Effective date: December 18, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
+        <p class="updated">Effective date: December 21, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
       </section>
 
       <article class="card prose">
@@ -75,7 +75,7 @@
             <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>, <code>player_rank</code>, <code>daily_league</code>, <code>notif_status</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
           </li>
           <li>
-            <strong>Consent Mode v2:</strong> On iOS, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your consent selection.
+            <strong>Consent Mode v2:</strong> On iOS, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your consent selection. Advertising user data and ad personalization signals remain denied unless you also grant Apple's App Tracking Transparency (ATT) permission.
           </li>
           <li>
             <strong>Crash Reporting (Firebase Crashlytics):</strong> Collects crash traces, non-fatal engine diagnostics, device model, OS version, and installation UUID to identify and fix bugs and crashes.
@@ -88,13 +88,13 @@
         </p>
         <ul>
           <li>
-            <strong>Ad Content Rating:</strong> Ad requests are configured with a maximum ad content rating of <strong>G (General Audiences)</strong>.
+            <strong>Ad Content Rating:</strong> Ad requests are configured with a maximum ad content rating of <strong>PG (Parental Guidance)</strong>.
           </li>
           <li>
             <strong>Ad Data &amp; Attribution:</strong> Google AdMob and its ad technology partners may process device information, IP address, coarse location, ad interaction events, and Apple's SKAdNetwork attribution signals to serve, measure, and prevent fraud in ads.
           </li>
           <li>
-            <strong>Cross-App Tracking (IDFA):</strong> Carvies does not request Apple's App Tracking Transparency (ATT) permission or access your device's Advertising Identifier (IDFA).
+            <strong>Cross-App Tracking (ATT &amp; IDFA):</strong> Carvies does not automatically prompt for Apple's App Tracking Transparency (ATT) permission on launch. On iOS, you can optionally choose whether to allow ad tracking for more relevant ads in <strong>Settings &rarr; Personalized ads</strong>, and you can change or revoke that permission at any time in your iOS Settings. If you do not allow tracking, Carvies does not access your device's Advertising Identifier (IDFA) and advertising remains non-personalized.
           </li>
           <li>
             <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can manage your device storage and advertising consent preferences at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
@@ -118,7 +118,7 @@
         <h2>7. Data Retention &amp; Your Choices</h2>
         <ul>
           <li>
-            <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time.
+            <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time. On iOS, you can also manage cross-app ad tracking under <strong>Settings &rarr; Personalized ads</strong> or in your device's iOS Settings under Privacy &amp; Security &rarr; Tracking.
           </li>
           <li>
             <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. You can manage or delete iCloud / Game Center data in your Apple device's iOS or iPadOS Settings.
