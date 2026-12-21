@@ -9,6 +9,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monkey-science.github.io/carvies-web/privacy/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -19,15 +22,16 @@
         <span>Carvies</span>
       </a>
       <nav class="header-nav" aria-label="Primary">
-        <a class="header-link" href="../">Overview</a>
-        <a class="header-link" href="./" aria-current="page">Privacy</a>
+        <a class="header-link" href="../">Demo</a>
         <a class="header-link" href="../support/">Support</a>
+        <a class="header-link" href="./" aria-current="page">Privacy</a>
+        <a class="header-link" href="../terms/">Terms</a>
         <a class="header-link" href="/">Monkey Science</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="subpage-main">
     <div class="container">
       <section class="hero">
         <h1>Privacy Policy</h1>
@@ -68,7 +72,7 @@
         </p>
         <ul>
           <li>
-            <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
+            <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>, <code>player_rank</code>, <code>daily_league</code>, <code>notif_status</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
           </li>
           <li>
             <strong>Consent Mode v2:</strong> On iOS, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your consent selection.
@@ -84,16 +88,16 @@
         </p>
         <ul>
           <li>
-            <strong>Ad Content Rating:</strong> Ad requests are configured with a maximum ad content rating of <strong>PG (Parental Guidance)</strong>.
+            <strong>Ad Content Rating:</strong> Ad requests are configured with a maximum ad content rating of <strong>G (General Audiences)</strong>.
           </li>
           <li>
             <strong>Ad Data &amp; Attribution:</strong> Google AdMob and its ad technology partners may process device information, IP address, coarse location, ad interaction events, and Apple's SKAdNetwork attribution signals to serve, measure, and prevent fraud in ads.
           </li>
           <li>
-            <strong>Cross-App Tracking (IDFA):</strong> Carvies does not request Apple's App Tracking Transparency (ATT) permission or access your device's Advertising Identifier (IDFA) in version 1.0. If ATT is introduced in a future update, tracking will only occur if you explicitly tap Allow in iOS's system prompt.
+            <strong>Cross-App Tracking (IDFA):</strong> Carvies does not request Apple's App Tracking Transparency (ATT) permission or access your device's Advertising Identifier (IDFA).
           </li>
           <li>
-            <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can choose whether to consent to device storage and personalized ads, and you can change your choice at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
+            <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can manage your device storage and advertising consent preferences at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
           </li>
         </ul>
 
@@ -117,7 +121,7 @@
             <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time.
           </li>
           <li>
-            <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. You can manage or delete iCloud / Game Center data in your Apple device's iOS or macOS Settings.
+            <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. You can manage or delete iCloud / Game Center data in your Apple device's iOS or iPadOS Settings.
           </li>
           <li>
             <strong>GDPR / UK GDPR / Regional Rights:</strong> Depending on your location, you may have the right to request access to, correction of, deletion of, or restriction of personal data processed about you, or to object to processing and lodge a complaint with your local data protection authority.
@@ -149,8 +153,10 @@
         <a href="/">Monkey Science</a>
         <a href="../">Carvies</a>
         <a href="../support/">Support</a>
+        <a href="../terms/">Terms of Use</a>
       </div>
     </div>
   </footer>
+  <div class="gingham-ribbon" aria-hidden="true"></div>
 </body>
 </html>

@@ -3,91 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carvies: Slice &amp; Share Puzzle — Monkey Science</title>
-  <meta name="description" content="One donut. Three hungry bunnies. Draw with your finger to cut treats into fair portions across Classic, Shares, One Stroke, and Cheese puzzle modes.">
+  <title>Carvies: Slice &amp; Share Puzzle</title>
+  <meta name="description" content="Play the interactive Carvies demo right in your browser. Slice treats into fair portions for hungry bunnies across 200 puzzles and daily challenges.">
   <meta property="og:title" content="Carvies: Slice &amp; Share Puzzle">
-  <meta property="og:description" content="Cut food for hungry animals across four tactile geometric puzzle modes and daily challenges.">
+  <meta property="og:description" content="Feed hungry friends in 200 puzzles and daily challenges. Try 12 classic levels right in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monkey-science.github.io/carvies-web/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./">
-        <img class="brand-mark" src="favicon.svg" alt="" width="34" height="34">
-        <span>Carvies</span>
-      </a>
-      <nav class="header-nav" aria-label="Primary">
-        <a class="header-link" href="./" aria-current="page">Overview</a>
-        <a class="header-link" href="privacy/">Privacy</a>
-        <a class="header-link" href="support/">Support</a>
-        <a class="header-link" href="/">Monkey Science</a>
-      </nav>
-    </div>
-  </header>
+<body class="landing-page">
+  <div class="decor-layer" aria-hidden="true">
+    <img class="decor-item decor-donut" src="assets/decor/donut.svg" alt="">
+    <img class="decor-item decor-croissant" src="assets/decor/croissant.svg" alt="">
+    <img class="decor-item decor-watermelon" src="assets/decor/watermelon.svg" alt="">
 
-  <main>
-    <div class="container">
-      <section class="hero">
-        <span class="hero-badge">iPhone &middot; iPad &middot; Mac</span>
-        <h1>Carvies: Slice &amp; Share Puzzle</h1>
-        <p>
-          One donut. Three hungry bunnies. Draw with your finger to cut the food, then tap Share. The closer you get to the right portions and the less food you waste, the more stars you earn.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6847583565" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
-          <a class="btn btn-secondary" href="support/">Support</a>
-          <a class="btn btn-secondary" href="privacy/">Privacy Policy</a>
+    <svg class="decor-sparkle sparkle-1" viewBox="0 0 36 36" fill="currentColor">
+      <path d="M15 2c1.2 6.8 3.2 8.8 10 10-6.8 1.2-8.8 3.2-10 10-1.2-6.8-3.2-8.8-10-10 6.8-1.2 8.8-3.2 10-10z"/>
+      <path d="M28 21c.6 3.2 1.6 4.2 4.8 4.8-3.2.6-4.2 1.6-4.8 4.8-.6-3.2-1.6-4.2-4.8-4.8 3.2-.6 4.2-1.6 4.8-4.8z"/>
+    </svg>
+    <svg class="decor-sparkle sparkle-2" viewBox="0 0 36 36" fill="currentColor">
+      <path d="M15 2c1.2 6.8 3.2 8.8 10 10-6.8 1.2-8.8 3.2-10 10-1.2-6.8-3.2-8.8-10-10 6.8-1.2 8.8-3.2 10-10z"/>
+      <path d="M28 21c.6 3.2 1.6 4.2 4.8 4.8-3.2.6-4.2 1.6-4.8 4.8-.6-3.2-1.6-4.2-4.8-4.8 3.2-.6 4.2-1.6 4.8-4.8z"/>
+    </svg>
+    <svg class="decor-sparkle sparkle-3" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/>
+    </svg>
+  </div>
+
+  <main class="landing-main">
+    <div class="landing-grid">
+      <section class="brand-col" aria-label="Carvies">
+        <h1 style="margin:0;line-height:1;">
+          <svg class="wordmark" viewBox="0 0 360 106" role="img" aria-label="Carvies">
+            <!-- Signature olive leaves sprouting over the 'i' -->
+            <g transform="translate(-22, 2)">
+              <path d="M220 26 C214 14, 200 10, 195 16 C192 22, 203 31, 218 31 Z" fill="#6E783D"/>
+              <path d="M222 27 C225 11, 240 4, 248 9 C252 16, 240 28, 223 30 Z" fill="#7D8946"/>
+            </g>
+            <text
+              x="4"
+              y="88"
+              fill="#3A2A1E"
+              font-family="'Fredoka', ui-rounded, 'SF Pro Rounded', sans-serif"
+              font-size="86"
+              font-weight="700"
+              letter-spacing="-2.5">Carv<tspan fill="#3A2A1E">&#x0131;</tspan>es</text>
+          </svg>
+        </h1>
+        <p class="subtitle">Slice &amp; Share Puzzle</p>
+      </section>
+
+      <section class="stage-col" aria-label="Interactive Carvies demo">
+        <div id="game-stage" class="game-stage">
+          <canvas id="game-canvas" class="game-canvas"></canvas>
+
+          <div id="stage-loading" class="stage-loading" role="status">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>Loading Carvies&hellip;</span>
+          </div>
+
+          <div id="stage-fallback" class="stage-fallback" hidden>
+            <img class="fallback-art" src="assets/decor/donut.svg" alt="Carvies donut treat">
+            <p class="fallback-title">Slice &amp; Share Puzzle</p>
+            <p class="fallback-copy">Interactive demo requires WebGL2. Carvies is coming soon to iOS and Android.</p>
+          </div>
+
+          <div id="board-overlay" class="board-overlay">
+            <div id="board-header" class="board-header">
+              <span id="level-label" class="level-label">Level 1 / 12</span>
+              <button id="btn-hint" type="button" class="board-header-btn btn-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6"/>
+                  <path d="M10 22h4"/>
+                  <path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z" fill="#F0AE2E" fill-opacity="0.35"/>
+                </svg>
+                <span id="btn-hint-label">Hint</span>
+              </button>
+              <button id="btn-skip" type="button" class="board-header-btn btn-skip">
+                <span>Skip</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+
+            <p id="board-caption" class="board-caption">Cut the apple in half</p>
+
+            <div id="result-card" class="result-card" aria-live="polite">
+              <div id="result-stars" class="result-stars"></div>
+              <h2 id="result-title" class="result-title">Great share!</h2>
+              <p id="result-subtitle" class="result-subtitle"></p>
+              <p id="result-demo-note" class="result-demo-note" hidden>All 12 demo levels complete &middot; 200+ puzzles in the full game</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="action-bar" class="action-bar">
+          <button id="btn-show-move" type="button" class="game-btn game-btn-secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 3a1.5 1.5 0 0 1 1.5 1.5V11h.75a1.5 1.5 0 0 1 1.5 1.15l.25-.05a1.5 1.5 0 0 1 1.75 1.15l.25-.03a1.5 1.5 0 0 1 1.75 1.48V17a5 5 0 0 1-5 5h-2.2a5 5 0 0 1-4.18-2.26l-2.1-3.2a1.45 1.45 0 0 1 2.2-1.88L8.5 16V4.5A1.5 1.5 0 0 1 10 3z"/>
+            </svg>
+            <span>Show move</span>
+          </button>
+
+          <button id="btn-undo" type="button" class="game-btn game-btn-secondary" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+            </svg>
+            <span>Undo</span>
+          </button>
+
+          <button id="btn-share" type="button" class="game-btn game-btn-primary" hidden>
+            <span>Share</span>
+          </button>
+
+          <button id="btn-retry" type="button" class="game-btn game-btn-secondary" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+            </svg>
+            <span>Retry</span>
+          </button>
+
+          <button id="btn-next" type="button" class="game-btn game-btn-primary" hidden>
+            <span id="btn-next-label">Next level</span>
+          </button>
         </div>
       </section>
 
-      <section aria-labelledby="modes-heading">
-        <h2 id="modes-heading" class="section-label">Four Ways to Play</h2>
-        <div class="grid">
-          <article class="mode-card">
-            <h3>Classic</h3>
-            <p>Split every treat into equal portions for everyone at the table with minimal leftover waste.</p>
-          </article>
-          <article class="mode-card">
-            <h3>Shares</h3>
-            <p>Match different fractional requests so each animal gets the exact share they asked for.</p>
-          </article>
-          <article class="mode-card">
-            <h3>One Stroke</h3>
-            <p>Plan ahead and make all your cuts in one continuous motion without lifting your finger.</p>
-          </article>
-          <article class="mode-card">
-            <h3>Cheese</h3>
-            <p>Keep track of geometry and holes so each piece has just the right number of cheese holes.</p>
-          </article>
-        </div>
-      </section>
+      <section class="cta-col" aria-label="Download Carvies">
+        <p class="pitch">Feed hungry friends in 200 puzzles and daily challenges.</p>
+        <div class="store-buttons">
+          <a class="store-badge" data-store="ios" href="#">
+            <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.15-.52 2.82-1.33z"/>
+            </svg>
+            <span class="store-text">
+              <span class="store-sub">Coming soon to the</span>
+              <span class="store-name">App Store</span>
+            </span>
+          </a>
 
-      <section class="section-block" aria-labelledby="more-heading">
-        <h2 id="more-heading" class="section-label">Daily Challenges &amp; Collection</h2>
-        <div class="card prose">
-          <p>
-            Take on three fresh daily challenges every day, compare scores on Game Center leaderboards, and sync your progress across Apple devices with iCloud.
-          </p>
-          <p>
-            Spend the stars you earn on hats, bows, and new animal companions — or upgrade to <strong>Carvies Plus</strong> for an ad-free experience and extra perks.
-          </p>
+          <a class="store-badge" data-store="android" href="#">
+            <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.49.23-.94.61-1.22zm11.24 11.24l2.75 2.75-11.2 6.32 8.45-9.07zm3.82-2.15l2.57 1.45c.88.5.88 1.79 0 2.29l-2.57 1.45-3.09-3.09 3.09-2.1zm-12.27-9.03l11.2 6.32-2.75 2.75-8.45-9.07z"/>
+            </svg>
+            <span class="store-text">
+              <span class="store-sub">Coming soon to</span>
+              <span class="store-name">Google Play</span>
+            </span>
+          </a>
         </div>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Monkey Science</span>
-      <div class="footer-links">
-        <a href="/">Monkey Science</a>
-        <a href="privacy/">Privacy Policy</a>
+  <footer class="landing-footer">
+    <span>&copy; 2026 <a href="/" style="text-decoration:none;">Monkey Science</a></span>
+    <div class="landing-footer-right">
+      <nav class="landing-footer-links" aria-label="Footer">
         <a href="support/">Support</a>
-      </div>
+        <a href="privacy/">Privacy Policy</a>
+        <a href="terms/">Terms of Use</a>
+      </nav>
+      <button id="btn-mute" type="button" class="mute-btn" aria-label="Mute sound" title="Sound on">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
     </div>
   </footer>
+
+  <div class="gingham-ribbon" aria-hidden="true"></div>
+  <div id="store-toast" class="store-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
