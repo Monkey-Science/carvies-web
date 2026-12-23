@@ -38,7 +38,7 @@
         <p>
           How <strong>Carvies: Slice &amp; Share Puzzle</strong> handles game data, analytics, crash diagnostics, and advertising.
         </p>
-        <p class="updated">Effective date: December 21, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
+        <p class="updated">Effective date: December 22, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
       </section>
 
       <article class="card prose">
@@ -47,22 +47,28 @@
           Monkey Science ("we", "our", "us") respects your privacy. Carvies does not require creating a separate account and does not ask for your name, email address, phone number, or home address to play.
         </p>
         <p>
-          To keep the game stable, balance puzzle difficulty, sync progress across your Apple devices, and support the free version with ads, the app uses Apple system services and Google services (Firebase and Google AdMob), as described below.
+          To keep the game stable, balance puzzle difficulty, sync progress across your devices, and support the free version with ads, the app uses platform services from Apple (on iOS and macOS) and Google (Google Play Billing, Google Play Games Services, Google Play In-App Review, Firebase, and Google AdMob), as described below.
         </p>
 
-        <h2>2. Data Stored on Your Device and in Apple Services</h2>
+        <h2>2. Data Stored on Your Device and in Platform Services</h2>
         <ul>
           <li>
-            <strong>Local Game Progress:</strong> Completed levels, star balance, unlocked items, daily challenge progress, and preferences (sound, haptics, theme, and reminder settings) are stored locally on your device.
+            <strong>Local Game Progress:</strong> Completed levels, star balance, unlocked items, daily challenge progress, adaptive reminder history, and preferences (sound, haptics, theme, and notification settings) are stored locally on your device.
           </li>
           <li>
-            <strong>Apple Game Center &amp; iCloud Saves:</strong> If you are signed into Game Center and iCloud, Carvies uses Apple's Game Center Saved Games and Leaderboards to back up your progress across devices and display daily tournament scores. This data is processed by Apple under the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>.
+            <strong>Apple Game Center &amp; iCloud Saves (iOS &amp; macOS):</strong> If you are signed into Game Center and iCloud on Apple devices, Carvies uses Apple's Game Center Saved Games, Achievements, and Leaderboards to back up your progress across your Apple devices and display daily tournament scores. This data is processed by Apple under the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>.
           </li>
           <li>
-            <strong>In-App Purchases:</strong> Purchases such as Carvies Plus and voluntary developer tips are processed directly by Apple via the App Store (StoreKit). We do not receive or store your payment card or billing details.
+            <strong>Google Play Games Services (Android):</strong> If you are signed into Google Play Games on Android, Carvies uses Google Play Games Services (Saved Games, Achievements, and Leaderboards) to back up and sync your progress across your Android devices, track achievements, and display daily tournament scores. Saved Games data is stored in your Google Play Games / Google Drive application data folder and processed by Google under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
           </li>
           <li>
-            <strong>Local Notifications:</strong> Optional game reminders are scheduled locally on your device. No push notification tokens are transmitted to our servers.
+            <strong>In-App Purchases:</strong> Purchases such as Carvies Plus and voluntary developer tips ("Buy me a coffee") are processed directly by Apple via the App Store (StoreKit) or by Google via Google Play Billing. We do not receive or store your payment card or billing details.
+          </li>
+          <li>
+            <strong>Local Notifications:</strong> Optional adaptive game reminders are calculated and scheduled locally on your device (using local notification scheduling on Apple platforms and WorkManager on Android; on Android 13+, this uses the optional <code>POST_NOTIFICATIONS</code> permission). No remote push notification tokens are transmitted to our servers.
+          </li>
+          <li>
+            <strong>In-App Reviews:</strong> Occasional in-app rating prompts are handled natively by Apple's StoreKit or Google Play In-App Review. We do not receive or store your rating or review text through those SDKs.
           </li>
         </ul>
 
@@ -72,10 +78,10 @@
         </p>
         <ul>
           <li>
-            <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>, <code>player_rank</code>, <code>daily_league</code>, <code>notif_status</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
+            <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, notification interactions, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>, <code>player_rank</code>, <code>daily_league</code>, <code>notif_status</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
           </li>
           <li>
-            <strong>Consent Mode v2:</strong> On iOS, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your consent selection. Advertising user data and ad personalization signals remain denied unless you also grant Apple's App Tracking Transparency (ATT) permission.
+            <strong>Consent Mode v2:</strong> On both iOS and Android, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your UMP consent selection (IAB TCF v2.2). On iOS, advertising user data and ad personalization signals also remain denied unless you grant Apple's App Tracking Transparency (ATT) permission.
           </li>
           <li>
             <strong>Crash Reporting (Firebase Crashlytics):</strong> Collects crash traces, non-fatal engine diagnostics, device model, OS version, and installation UUID to identify and fix bugs and crashes.
@@ -88,26 +94,26 @@
         </p>
         <ul>
           <li>
-            <strong>Ad Content Rating:</strong> Ad requests are configured with a maximum ad content rating of <strong>PG (Parental Guidance)</strong>.
+            <strong>Ad Content Rating:</strong> Ad requests on both iOS and Android are configured with a maximum ad content rating of <strong>PG (Parental Guidance)</strong>.
           </li>
           <li>
-            <strong>Ad Data &amp; Attribution:</strong> Google AdMob and its ad technology partners may process device information, IP address, coarse location, ad interaction events, and Apple's SKAdNetwork attribution signals to serve, measure, and prevent fraud in ads.
+            <strong>Ad Data &amp; Attribution:</strong> Google AdMob and its ad technology partners may process device information, IP address, coarse location, ad interaction events, and platform attribution signals (Apple's SKAdNetwork on iOS, or Google Advertising ID / Android Privacy Sandbox signals on Android, subject to your consent and device settings) to serve, measure, and prevent fraud in ads.
           </li>
           <li>
-            <strong>Cross-App Tracking (ATT &amp; IDFA):</strong> Carvies does not automatically prompt for Apple's App Tracking Transparency (ATT) permission on launch. On iOS, you can optionally choose whether to allow ad tracking for more relevant ads in <strong>Settings &rarr; Personalized ads</strong>, and you can change or revoke that permission at any time in your iOS Settings. If you do not allow tracking, Carvies does not access your device's Advertising Identifier (IDFA) and advertising remains non-personalized.
+            <strong>Cross-App Tracking &amp; Advertising ID Controls:</strong> On iOS, Carvies does not automatically prompt for Apple's App Tracking Transparency (ATT) permission on launch; you can optionally choose whether to allow ad tracking in <strong>Settings &rarr; Personalized ads</strong> or in your iOS Settings under Privacy &amp; Security &rarr; Tracking (otherwise Carvies does not access your IDFA and ads remain non-personalized). On Android, you can reset or delete your Google Advertising ID or opt out of ads personalization at any time in your device's <strong>Settings &rarr; Google &rarr; Ads</strong>.
           </li>
           <li>
-            <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can manage your device storage and advertising consent preferences at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
+            <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions on both iOS and Android are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can manage your device storage and advertising consent preferences at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
           </li>
         </ul>
 
         <h2>5. Third-Party Privacy Policies</h2>
         <p>Data processed by Apple and Google is governed by their respective privacy policies:</p>
         <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> (including Google Play, Google Play Games Services, and Google AdMob)</li>
           <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a></li>
           <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy and Security in Firebase</a></li>
-          <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+          <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a> (including App Store, Game Center, and iCloud)</li>
         </ul>
 
         <h2>6. Children's Privacy</h2>
@@ -118,10 +124,10 @@
         <h2>7. Data Retention &amp; Your Choices</h2>
         <ul>
           <li>
-            <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time. On iOS, you can also manage cross-app ad tracking under <strong>Settings &rarr; Personalized ads</strong> or in your device's iOS Settings under Privacy &amp; Security &rarr; Tracking.
+            <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time. On iOS, you can also manage cross-app ad tracking under <strong>Settings &rarr; Personalized ads</strong> or in iOS Settings under Privacy &amp; Security &rarr; Tracking. On Android, you can manage or delete your Advertising ID in <strong>Settings &rarr; Google &rarr; Ads</strong>.
           </li>
           <li>
-            <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. You can manage or delete iCloud / Game Center data in your Apple device's iOS or iPadOS Settings.
+            <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. On Apple devices, you can manage or delete iCloud and Game Center data in your Apple Settings. On Android, you can manage or delete your Play Games profile and Saved Games data in the <strong>Google Play Games</strong> app (<strong>Settings &rarr; Delete Play Games account &amp; data</strong>) or your Google Account settings.
           </li>
           <li>
             <strong>GDPR / UK GDPR / Regional Rights:</strong> Depending on your location, you may have the right to request access to, correction of, deletion of, or restriction of personal data processed about you, or to object to processing and lodge a complaint with your local data protection authority.
