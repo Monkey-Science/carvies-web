@@ -38,7 +38,7 @@
         <p>
           How <strong>Carvies: Slice &amp; Share Puzzle</strong> handles game data, analytics, crash diagnostics, and advertising.
         </p>
-        <p class="updated">Effective date: December 22, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
+        <p class="updated">Effective date: December 24, 2026 &middot; Developer: Nail Sharipov (Monkey Science)</p>
       </section>
 
       <article class="card prose">
@@ -50,7 +50,13 @@
           To keep the game stable, balance puzzle difficulty, sync progress across your devices, and support the free version with ads, the app uses platform services from Apple (on iOS and macOS) and Google (Google Play Billing, Google Play Games Services, Google Play In-App Review, Firebase, and Google AdMob), as described below.
         </p>
 
-        <h2>2. Data Stored on Your Device and in Platform Services</h2>
+        <h2>2. Gameplay Data and Platform Services</h2>
+        <p>
+          Carvies saves your progress, stars, and achievements so you can resume play and unlock features. We use tournament scores to show rankings. Cloud saves, achievements, and leaderboard scores may be linked to your gaming account.
+        </p>
+        <p>
+          We analyze scores, attempts, and hint use to identify difficult puzzles and adjust level difficulty. These gameplay events may be linked to your app installation. On iOS, we do not use gameplay data to track you across other companies’ apps or websites.
+        </p>
         <ul>
           <li>
             <strong>Local Game Progress:</strong> Completed levels, star balance, unlocked items, daily challenge progress, adaptive reminder history, and preferences (sound, haptics, theme, and notification settings) are stored locally on your device.
@@ -74,17 +80,23 @@
 
         <h2>3. Analytics and Crash Diagnostics (Firebase)</h2>
         <p>
-          Carvies uses <strong>Google Analytics for Firebase</strong> and <strong>Firebase Crashlytics</strong>, provided by Google LLC:
+          Google LLC provides <strong>Google Analytics for Firebase</strong> and <strong>Firebase Crashlytics</strong>. On iOS and Android, Carvies uses Google’s User Messaging Platform (UMP) to apply your privacy choices to Firebase Analytics where required.
         </p>
         <ul>
           <li>
-            <strong>Gameplay Analytics (Firebase Analytics):</strong> Collects gameplay and product interaction events (such as level starts, completions, scores, failure reasons, hint usage, daily tournament completions, shop/purchase outcomes, notification interactions, and cloud-sync error stages), along with coarse flags (<code>has_plus</code>, <code>cloud_sync</code>, <code>player_rank</code>, <code>daily_league</code>, <code>notif_status</code>) and standard device/app metadata (OS version, app version, approximate region derived from IP). We use this data to improve level balance and app quality.
+            <strong>Gameplay Analytics.</strong> Firebase Analytics records events such as starting or completing a level, using a hint, viewing an ad, making a purchase, or opening a reminder. We also record scores, reasons for failed attempts, tournament results, purchase and restore outcomes, and cloud sync errors. These events help us balance levels and improve the game.
           </li>
           <li>
-            <strong>Consent Mode v2:</strong> On both iOS and Android, analytics and advertising storage default to denied until your privacy choice is determined through Google's User Messaging Platform (UMP). For players in the European Economic Area (EEA), the UK, and Switzerland, analytics storage and ad signals follow your UMP consent selection (IAB TCF v2.2). On iOS, advertising user data and ad personalization signals also remain denied unless you grant Apple's App Tracking Transparency (ATT) permission.
+            <strong>App and Device Information.</strong> Analytics data may include an app installation identifier, your operating system and app versions, and an approximate location derived from your IP address. We also record your player rank, daily league, and whether you use Carvies Plus, cloud sync, or notifications.
           </li>
           <li>
-            <strong>Crash Reporting (Firebase Crashlytics):</strong> Collects crash traces, non-fatal engine diagnostics, device model, OS version, and installation UUID to identify and fix bugs and crashes.
+            <strong>Firebase Analytics on iOS.</strong> We use a version of Firebase Analytics that cannot collect the Identifier for Advertisers (IDFA). Analytics storage is off by default and may be enabled based on your privacy choices and regional requirements. We keep advertising storage, the use of data for advertising, and ad personalization disabled in Firebase Analytics even if you grant Apple’s App Tracking Transparency (ATT) permission. Section 4 explains how Google AdMob handles ads separately.
+          </li>
+          <li>
+            <strong>Firebase Analytics on Android.</strong> Analytics storage, advertising storage, the use of data for advertising, and ad personalization are off by default. Carvies may enable these settings based on your privacy choices and regional requirements.
+          </li>
+          <li>
+            <strong>Crash Reporting.</strong> Firebase Crashlytics collects crash traces, reports of non-fatal errors, your device model, operating system version, and installation identifiers to help us diagnose and fix problems.
           </li>
         </ul>
 
@@ -94,20 +106,27 @@
         </p>
         <ul>
           <li>
-            <strong>Ad Content Rating:</strong> Ad requests on both iOS and Android are configured with a maximum ad content rating of <strong>PG (Parental Guidance)</strong>.
+            <strong>Ad Content Rating.</strong> On both iOS and Android, we set the maximum ad content rating to <strong>PG (Parental Guidance)</strong>.
           </li>
           <li>
-            <strong>Ad Data &amp; Attribution:</strong> Google AdMob and its ad technology partners may process device information, IP address, coarse location, ad interaction events, and platform attribution signals (Apple's SKAdNetwork on iOS, or Google Advertising ID / Android Privacy Sandbox signals on Android, subject to your consent and device settings) to serve, measure, and prevent fraud in ads.
+            <strong>Ad Delivery and Measurement.</strong> Google AdMob and its advertising partners may process device identifiers, IP addresses, approximate location, ad views and clicks, and attribution signals such as Apple’s SKAdNetwork on iOS. They use this information to serve ads, measure their performance, and prevent fraud. The ads you see depend on your privacy choices, device settings, and regional requirements.
           </li>
           <li>
-            <strong>Cross-App Tracking &amp; Advertising ID Controls:</strong> On iOS, Carvies does not automatically prompt for Apple's App Tracking Transparency (ATT) permission on launch; you can optionally choose whether to allow ad tracking in <strong>Settings &rarr; Personalized ads</strong> or in your iOS Settings under Privacy &amp; Security &rarr; Tracking (otherwise Carvies does not access your IDFA and ads remain non-personalized). On Android, you can reset or delete your Google Advertising ID or opt out of ads personalization at any time in your device's <strong>Settings &rarr; Google &rarr; Ads</strong>.
+            <strong>Performance and Diagnostics.</strong> AdMob may collect crash logs and performance data such as app launch times, freezes, and energy use. Google may use this data to diagnose problems, improve its advertising services, and support analytics and advertising.
           </li>
           <li>
-            <strong>EEA, UK, and Switzerland Consent (UMP / IAB TCF v2.2):</strong> Players in regulated regions on both iOS and Android are shown a consent form powered by Google's User Messaging Platform before ads are loaded. You can manage your device storage and advertising consent preferences at any time inside the app via <strong>Settings &rarr; Privacy options</strong>.
+            <strong>Tracking on iOS.</strong> With your ATT permission and where your privacy choices allow it, AdMob may use your IDFA to track activity across apps and websites owned by other companies for advertising and measurement. Without ATT permission, AdMob does not receive your IDFA. You may still see ads.
+          </li>
+          <li>
+            <strong>Advertising on Android.</strong> Depending on your choices and device settings, AdMob may use your Google Advertising ID and other information about ad interactions to serve and measure ads.
+          </li>
+          <li>
+            <strong>Consent in the European Economic Area, the UK, and Switzerland.</strong> When required, Carvies shows a UMP consent form before loading ads on iOS and Android. The form records your choices using the IAB Transparency and Consent Framework (TCF). Section 7 explains how to review or change your choices.
           </li>
         </ul>
 
         <h2>5. Third-Party Privacy Policies</h2>
+        <p>We require every third party that receives your data, including analytics providers and advertising partners, to provide at least the level of protection set out in this policy and Apple’s App Review Guidelines.</p>
         <p>Data processed by Apple and Google is governed by their respective privacy policies:</p>
         <ul>
           <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> (including Google Play, Google Play Games Services, and Google AdMob)</li>
@@ -124,13 +143,28 @@
         <h2>7. Data Retention &amp; Your Choices</h2>
         <ul>
           <li>
-            <strong>Manage Ad &amp; Analytics Consent:</strong> In regions where privacy options apply, open <strong>Settings &rarr; Privacy options</strong> inside Carvies to review or withdraw your consent at any time. On iOS, you can also manage cross-app ad tracking under <strong>Settings &rarr; Personalized ads</strong> or in iOS Settings under Privacy &amp; Security &rarr; Tracking. On Android, you can manage or delete your Advertising ID in <strong>Settings &rarr; Google &rarr; Ads</strong>.
+            <strong>Local Progress.</strong> Your progress and preferences stay on your device until you delete the app or clear its data. Deleting the app does not delete cloud saves or data already sent to service providers.
           </li>
           <li>
-            <strong>Delete Local &amp; Cloud Data:</strong> Uninstalling Carvies deletes local progress from your device. On Apple devices, you can manage or delete iCloud and Game Center data in your Apple Settings. On Android, you can manage or delete your Play Games profile and Saved Games data in the <strong>Google Play Games</strong> app (<strong>Settings &rarr; Delete Play Games account &amp; data</strong>) or your Google Account settings.
+            <strong>Cloud Saves.</strong> Apple and Google keep your saves until you delete them or the platform removes them under its retention policy. In Carvies on iOS, open <strong>Settings &rarr; iCloud Backups</strong> to delete individual backups that show a delete button. You can also manage iCloud storage in your device settings. On Android, use your Google Account settings or open Google Play Games and go to <strong>Settings &rarr; Delete Play Games account &amp; data</strong>.
           </li>
           <li>
-            <strong>GDPR / UK GDPR / Regional Rights:</strong> Depending on your location, you may have the right to request access to, correction of, deletion of, or restriction of personal data processed about you, or to object to processing and lodge a complaint with your local data protection authority.
+            <strong>Firebase Analytics.</strong> Our <a href="https://support.google.com/analytics/answer/7667196?hl=en" target="_blank" rel="noopener noreferrer">Google Analytics retention settings</a> determine how long Google keeps individual user and event data. Aggregated reports may remain available longer.
+          </li>
+          <li>
+            <strong>Firebase Crashlytics.</strong> Google keeps crash traces, extracted crash details, and associated identifiers for 90 days before it begins removing them from its live systems and backups.
+          </li>
+          <li>
+            <strong>Google AdMob.</strong> Google retains advertising data for different periods depending on the type of data and its purpose, as described in <a href="https://policies.google.com/technologies/retention?hl=en" target="_blank" rel="noopener noreferrer">Google’s data retention policy</a>.
+          </li>
+          <li>
+            <strong>Consent and Tracking Controls.</strong> Where available, open <strong>Settings &rarr; Privacy options</strong> in Carvies to review your choices or withdraw consent for analytics and advertising. In the free version on iOS, open <strong>Settings &rarr; Personalized ads</strong> to review or request tracking permission. You can change that permission in iOS under <strong>Settings &rarr; Privacy &amp; Security &rarr; Tracking</strong>. On Android, you can reset or delete your Advertising ID in your device’s ad privacy settings.
+          </li>
+          <li>
+            <strong>Deletion Requests.</strong> To request deletion of personal data we hold about you, email us at the address in Section 9. Please tell us which platform you use and what data you want us to delete.
+          </li>
+          <li>
+            <strong>GDPR, UK GDPR, and Regional Rights.</strong> Depending on where you live, you may have the right to access, correct, or delete your personal data, restrict or object to its use, and file a complaint with your local data protection authority.
           </li>
         </ul>
 
